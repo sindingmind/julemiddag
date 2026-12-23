@@ -9,12 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--onacc:#fff;
+:root{color-scheme:light;--onacc:#fff;
 --bg:#f3f0eb;--panel:#ffffff;--ink:#1b1816;--mut:#77706a;
 --hd:#4a1720;--acc:#5e1d29;--brass:#c9a36a;--line:#e7e1d9;--soft:#f6f3ef;--late:#b23a3a}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]),:root:not([data-theme=light]) .ground{--bg:#13110f;--panel:#1d1a17;--ink:#efe9e2;--mut:#a59d94;--hd:#2e0f15;--acc:#c9a36a;--line:#2f2a25;--soft:#26221e;--late:#e07a72;--tf:#1b1815;--tn:#24201c;--sn:#2c2824;--onacc:#1b1816}}
-:root[data-theme=dark],:root[data-theme=dark] .ground{--bg:#13110f;--panel:#1d1a17;--ink:#efe9e2;--mut:#a59d94;--hd:#2e0f15;--acc:#c9a36a;--line:#2f2a25;--soft:#26221e;--late:#e07a72;--tf:#1b1815;--tn:#24201c;--sn:#2c2824;--onacc:#1b1816}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;-webkit-tap-highlight-color:transparent}
