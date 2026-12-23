@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Julemiddag kl. 15:00</title>
-<meta name="claude:search" content="En køkken-app til iPad med tidsplanen for julemiddagen onsdag den 23. december med servering kl. 15:00: and, flæskesteg, brunede og kogte kartofler, sauce og grønkålschips. Den viser hvad der skal gøres nu, nedtælling til næste trin, timere for det der står i ovnen, et overblik over ovn, airfryer og kogeplader, og trin kan krydses af. Bordeaux header med stille snefald og en blinkende lyskæde, en julemand i kane der flyver forbi, og en stille vinterskov med snefald nederst, som en kogetimer eller køkkenplan.">
+<title>Julemiddag kl. 15:15</title>
+<meta name="claude:search" content="En køkken-app til iPad med tidsplanen for julemiddagen onsdag den 23. december med servering kl. 15:15: and, flæskesteg, brunede og kogte kartofler, sauce og grønkålschips. Den viser hvad der skal gøres nu, nedtælling til næste trin, timere for det der står i ovnen, et overblik over ovn, airfryer og kogeplader, og trin kan krydses af. Bordeaux header med stille snefald og en blinkende lyskæde, en julemand i kane der flyver forbi, og en stille vinterskov med snefald nederst, som en kogetimer eller køkkenplan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -158,7 +158,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   <canvas class="fx" id="snow" aria-hidden="true"></canvas>
   <svg class="fx" id="garl" aria-hidden="true"></svg>
   <svg class="fx santa" viewBox="0 0 172 44" aria-hidden="true"><g class="bob"><path d="M36 15 L110 23 M36 15 L155 22" stroke="#f4ede4" stroke-opacity=".55" stroke-width=".8" fill="none"/><g fill="#c9a36a"><ellipse cx="108" cy="26" rx="11" ry="5"/><path d="M115 24 L122 15 L125 17 L119 26Z"/><ellipse cx="125" cy="14" rx="4.2" ry="2.6"/><path d="M98 25 l-4 -3" stroke="#c9a36a" stroke-width="1.6"/><g stroke="#c9a36a" stroke-width="1.7" stroke-linecap="round" class="legs"><path d="M101 29 l-5 8"/><path d="M104 30 l2 8"/><path d="M114 30 l5 7"/><path d="M116 29 l-3 8"/></g><path d="M123 12 l-2 -6 m1 3 l-3 -1.5 M126 12 l1.5 -6 m-.7 3 l3 -1" stroke="#c9a36a" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="26" rx="11" ry="5"/><path d="M157 24 L164 15 L167 17 L161 26Z"/><ellipse cx="167" cy="14" rx="4.2" ry="2.6"/><path d="M140 25 l-4 -3" stroke="#c9a36a" stroke-width="1.6"/><g stroke="#c9a36a" stroke-width="1.7" stroke-linecap="round" class="legs"><path d="M143 29 l-5 8"/><path d="M146 30 l2 8"/><path d="M156 30 l5 7"/><path d="M158 29 l-3 8"/></g><path d="M165 12 l-2 -6 m1 3 l-3 -1.5 M168 12 l1.5 -6 m-.7 3 l3 -1" stroke="#c9a36a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle class="nose" cx="171.5" cy="14" r="1.8" fill="#ff5a4f"/></g><circle cx="15" cy="16" r="6.5" fill="#9c7a52"/><circle cx="27" cy="17" r="7.5" fill="#e8857c"/><circle cx="30" cy="8.5" r="4" fill="#f3d6c2"/><ellipse cx="32" cy="12" rx="3.6" ry="3.2" fill="#f4ede4"/><path d="M26 8 Q29 1 34 3.5 L38 8Z" fill="#e8857c"/><circle cx="38.5" cy="8" r="1.7" fill="#f4ede4"/><path d="M7 34 L9 20 H42 Q50 20 52 34Z" fill="#c9a36a"/><path d="M9 25 H46" stroke="#4a1720" stroke-opacity=".35" stroke-width="1"/><path d="M1 37 H52 Q60 37 58 30" stroke="#c9a36a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 34 v3 M44 34 v3" stroke="#c9a36a" stroke-width="2"/></g></svg>
-  <div><h1>Julemiddag kl. 15:00</h1><div class="sub">Onsdag 23. december</div></div>
+  <div><h1>Julemiddag kl. 15:15</h1><div class="sub">Onsdag 23. december</div></div>
   <div class="eat"><small id="eatl">Spisning om</small><b id="eatc">–</b></div>
   <div class="clk" id="clk">--:--</div>
   <div class="tools">
@@ -192,93 +192,93 @@ button{font:inherit;cursor:pointer;color:inherit}
 <script>
 (function(){
 const D={
- and:{n:'Helstegt juleand',c:'#8a4b2f',w:'Ovn 10:25–11:55 + 13:45–14:05',s:'200 °C varmluft, to omgange – flæskestegen imellem',
+ and:{n:'Helstegt juleand',c:'#8a4b2f',w:'Ovn 10:40–12:10 + 14:00–14:20',s:'200 °C varmluft, to omgange – flæskestegen imellem',
   ing:[[null,'','1 and (ca. 3 kg)',(n)=>n>8?'2 ænder (ca. 3 kg hver)':'1 and (ca. 3 kg)'],[2,'stk','syrlige æbler','and'],[150,'g','svesker uden sten','and'],[4,'stk','kviste frisk timian','and'],[2,'spsk','olie','and'],[1,'spsk','groft salt','and'],[null,'','friskkværnet peber'],[null,'','kogende vand til skoldning']],
   st:['<strong>9:30</strong> Tag anden ud af køleskabet. Tag hals og indmad ud – de skal i fonden.',
    '<strong>10:00</strong> Rens anden og pil de sidste fjer af. Hæld kogende vand over hele anden, og dup den tør. Sæt den på en rist med bradepanden nedenunder, fyld den med æble, svesker og timian, gnid den ind i olie og salt skindet.',
    '<strong>10:05</strong> Tænd ovnen på 200 °C varmluft.',
-   '<strong>10:25</strong> Anden i den forvarmede ovn i 1,5 time.',
-   '<strong>11:55</strong> Tag anden ud, så flæskestegen kan komme ind. Hæld skyen fra bradepanden i en kande til saucen. Dæk anden løst med folie, og lad den hvile på køkkenbordet.',
-   '<strong>13:45</strong> Når flæskestegen kommer ud, sættes anden i ovnen igen ved 200 °C i 20 min. Skindet bliver sprødt, og anden bliver varm igen.',
-   '<strong>14:05</strong> Tag anden ud, og lad den trække og hvile i 45 min. Hæld den sidste sky fra til saucen.',
-   '<strong>14:50</strong> Skær anden ud: lår og bryst af, brystet i skiver. Fyldet serveres ved siden af.'],
-  nt:'Anden hviler længere i midten end i dine noter (1 t 50 min i stedet for 30 min), fordi ovnen skal bruges til flæskestegen. Føles den kold, når den skal ind igen kl. 13:45, så giv den 25 min i stedet for 20 – så hviler den 40 min til sidst.'},
- flaesk:{n:'Flæskesteg',c:'#c07a4a',fg:'#1d1112',w:'Ovn 11:55–13:45 + 14:15–14:30',s:'Dine egne tider: svær ned, så svær op',
+   '<strong>10:40</strong> Anden i den forvarmede ovn i 1,5 time.',
+   '<strong>12:10</strong> Tag anden ud, så flæskestegen kan komme ind. Hæld skyen fra bradepanden i en kande til saucen. Dæk anden løst med folie, og lad den hvile på køkkenbordet.',
+   '<strong>14:00</strong> Når flæskestegen kommer ud, sættes anden i ovnen igen ved 200 °C i 20 min. Skindet bliver sprødt, og anden bliver varm igen.',
+   '<strong>14:20</strong> Tag anden ud, og lad den trække og hvile i 45 min. Hæld den sidste sky fra til saucen.',
+   '<strong>15:05</strong> Skær anden ud: lår og bryst af, brystet i skiver. Fyldet serveres ved siden af.'],
+  nt:'Anden hviler længere i midten end i dine noter (1 t 50 min i stedet for 30 min), fordi ovnen skal bruges til flæskestegen. Føles den kold, når den skal ind igen kl. 14:00, så giv den 25 min i stedet for 20 – så hviler den 40 min til sidst.'},
+ flaesk:{n:'Flæskesteg',c:'#c07a4a',fg:'#1d1112',w:'Ovn 12:10–14:00 + 14:30–14:45',s:'Dine egne tider: svær ned, så svær op',
   ing:[[1500,'g','svinekam med svær'],[1.5,'spsk','groft salt'],[null,'','kogende vand til fadet'],[6,'stk','laurbærblade (kan undværes)'],[null,'','friskkværnet peber']],
-  st:['<strong>11:00</strong> Tag stegen ud af køleskabet. Tjek at sværen er ridset helt ned til kødet – ellers så gør det nu med en skarp kniv.',
-   '<strong>11:45</strong> Kog vand i elkedlen.',
-   '<strong>11:55</strong> Anden kommer ud. Kom 2 cm kogende vand i et ovnfast fad, og læg stegen med sværen nedad. 200 °C varmluft i 20 min.',
-   '<strong>12:15</strong> Vend stegen, så sværen vender opad. Dup sværen tør, og gnid salt godt ned i ridserne (stik evt. laurbær ned i dem). Læg sammenkrøllet folie under, så sværen ligger vandret.',
-   '<strong>12:15–13:45</strong> Steg ved 200 °C varmluft i 1,5 time.',
-   '<strong>13:45</strong> Tag stegen ud – anden skal ind igen. Lad stegen hvile <em>utildækket</em>.',
-   '<strong>14:15</strong> Ovnen er fri igen: Sæt stegen ind i 15 min, så den bliver varm igen, og sværen bliver sprød.',
-   '<strong>14:30</strong> Tag den ud og lad den hvile utildækket i 15 min.',
-   '<strong>14:45</strong> Skær stegen i skiver.'],
+  st:['<strong>11:15</strong> Tag stegen ud af køleskabet. Tjek at sværen er ridset helt ned til kødet – ellers så gør det nu med en skarp kniv.',
+   '<strong>12:00</strong> Kog vand i elkedlen.',
+   '<strong>12:10</strong> Anden kommer ud. Kom 2 cm kogende vand i et ovnfast fad, og læg stegen med sværen nedad. 200 °C varmluft i 20 min.',
+   '<strong>12:30</strong> Vend stegen, så sværen vender opad. Dup sværen tør, og gnid salt godt ned i ridserne (stik evt. laurbær ned i dem). Læg sammenkrøllet folie under, så sværen ligger vandret.',
+   '<strong>12:30–14:00</strong> Steg ved 200 °C varmluft i 1,5 time.',
+   '<strong>14:00</strong> Tag stegen ud – anden skal ind igen. Lad stegen hvile <em>utildækket</em>.',
+   '<strong>14:30</strong> Ovnen er fri igen: Sæt stegen ind i 15 min, så den bliver varm igen, og sværen bliver sprød.',
+   '<strong>14:45</strong> Tag den ud og lad den hvile utildækket i 15 min.',
+   '<strong>15:00</strong> Skær stegen i skiver.'],
   nt:'Stegen hviler i alt ca. 45 min, men delt i to, så den er varm, når den skæres ud. Vil et stykke svær ikke poppe, så skær det fra og giv det 3–5 min i airfryeren ved 200 °C.'},
- brun:{n:'Brunede kartofler',c:'#c9a14a',fg:'#1d1112',w:'Plade 3, 14:35–15:00',s:'Blanke og karamelliserede',
+ brun:{n:'Brunede kartofler',c:'#c9a14a',fg:'#1d1112',w:'Plade 3, 14:50–15:15',s:'Blanke og karamelliserede',
   ing:[[1000,'g','glaskartofler (afdryppet vægt, ca. 2 store glas)'],[75,'g','sukker'],[40,'g','smør']],
-  st:['<strong>14:15</strong> Hæld glaskartoflerne i et dørslag, skyl dem i koldt vand og lad dem dryppe godt af. De er allerede kogte og skal kun varmes og glaseres.',
-   '<strong>14:35</strong> Drys sukkeret jævnt på en stor pande ved middel varme. Rør ikke i det, men vip panden, til det er smeltet og gyldent som honning.',
-   '<strong>14:40</strong> Kom smørret i og rør, til karamellen er samlet. Kom kartoflerne i – den smule vand, der sidder på dem, gør karamellen blank.',
-   '<strong>14:40–15:00</strong> Vend kartoflerne forsigtigt i karamellen ved jævn varme, til de er gennemvarme og har et blankt lag.'],
+  st:['<strong>14:30</strong> Hæld glaskartoflerne i et dørslag, skyl dem i koldt vand og lad dem dryppe godt af. De er allerede kogte og skal kun varmes og glaseres.',
+   '<strong>14:50</strong> Drys sukkeret jævnt på en stor pande ved middel varme. Rør ikke i det, men vip panden, til det er smeltet og gyldent som honning.',
+   '<strong>14:55</strong> Kom smørret i og rør, til karamellen er samlet. Kom kartoflerne i – den smule vand, der sidder på dem, gør karamellen blank.',
+   '<strong>14:55–15:15</strong> Vend kartoflerne forsigtigt i karamellen ved jævn varme, til de er gennemvarme og har et blankt lag.'],
   nt:'Bliver karamellen for mørk, så tag panden af varmen et øjeblik – den kan nå at blive bitter på få sekunder. Vend glaskartoflerne forsigtigt, de er mere skrøbelige end hjemmekogte.'},
- kogt:{n:'Kogte kartofler',c:'#cdbf9f',fg:'#1d1112',w:'Plade 2, 14:15–14:45',s:'Den klassiske',
+ kogt:{n:'Kogte kartofler',c:'#cdbf9f',fg:'#1d1112',w:'Plade 2, 14:30–15:00',s:'Den klassiske',
   ing:[[1200,'g','kartofler'],[1,'tsk','salt'],[null,'','hakket persille (kan undværes)']],
-  st:['<strong>12:00</strong> Skræl kartoflerne, del store i to, og læg dem i en gryde med koldt vand, så de ikke bliver brune.',
-   '<strong>14:15</strong> Tilsæt salt og bring i kog. Skru ned til jævnt kog med låg på.',
-   '<strong>14:40</strong> Stik i en kartoffel – den skal glide af kniven. Hæld vandet fra.',
-   '<strong>14:45</strong> Sæt låget på og lad dem damptørre på den slukkede plade. Drys med persille lige før servering.'],
+  st:['<strong>12:15</strong> Skræl kartoflerne, del store i to, og læg dem i en gryde med koldt vand, så de ikke bliver brune.',
+   '<strong>14:30</strong> Tilsæt salt og bring i kog. Skru ned til jævnt kog med låg på.',
+   '<strong>14:55</strong> Stik i en kartoffel – den skal glide af kniven. Hæld vandet fra.',
+   '<strong>15:00</strong> Sæt låget på og lad dem damptørre på den slukkede plade. Drys med persille lige før servering.'],
   nt:'Plade 4 er reserve: Brug den til at holde kartoflerne varme, hvis noget andet trækker ud.'},
- sauce:{n:'Sauce',c:'#4b2e22',w:'Plade 1, fond 10:00 – sauce 14:30',s:'Brun julesauce på andefond',
+ sauce:{n:'Sauce',c:'#4b2e22',w:'Plade 1, fond 10:00 – sauce 14:45',s:'Brun julesauce på andefond',
   ing:[[null,'','hals og indmad fra anden (ikke leveren)'],[1,'stk','løg'],[1,'stk','gulerod'],[15,'dl','vand'],[null,'','sky fra and og flæskesteg'],[3,'spsk','maizena'],[2,'dl','fløde'],[1,'spsk','ribsgelé'],[null,'','kulør, salt og peber']],
   st:['<strong>10:00</strong> Brun halsen og indmaden i en gryde på plade 1. Tilsæt løg og gulerod i grove stykker og vandet. Lad det simre uden låg i 2 timer.',
-   '<strong>12:00</strong> Si fonden og stil gryden til side. Der skal være ca. 1 l.',
-   '<strong>14:30</strong> Skum fedtet af skyen fra anden (fra kl. 11:55 og 14:05) og evt. flæskestegen, og kom skyen i fonden. Bring i kog.',
-   '<strong>14:35</strong> Rør maizena ud i lidt koldt vand og pisk det i, til saucen tykner. Tilsæt fløde og ribsgelé.',
-   '<strong>14:45</strong> Smag til med salt, peber og kulør. Hold saucen varm ved lav varme til servering.'],
+   '<strong>12:15</strong> Si fonden og stil gryden til side. Der skal være ca. 1 l.',
+   '<strong>14:45</strong> Skum fedtet af skyen fra anden (fra kl. 12:10 og 14:20) og evt. flæskestegen, og kom skyen i fonden. Bring i kog.',
+   '<strong>14:50</strong> Rør maizena ud i lidt koldt vand og pisk det i, til saucen tykner. Tilsæt fløde og ribsgelé.',
+   '<strong>15:00</strong> Smag til med salt, peber og kulør. Hold saucen varm ved lav varme til servering.'],
   nt:'Leveren giver en bitter fond – steg den hellere på panden som en lille kokkens godbid.'},
- groen:{n:'Grønkålschips',c:'#4f6b4a',w:'Airfryer 13:45–14:15',s:'Sprøde og salte',
+ groen:{n:'Grønkålschips',c:'#4f6b4a',w:'Airfryer 14:00–14:30',s:'Sprøde og salte',
   ing:[[200,'g','grønkål uden stilke'],[2,'spsk','olivenolie'],[1,'tsk','flagesalt'],[0.5,'tsk','røget paprika (kan undværes)']],
-  st:['<strong>13:30</strong> Vask grønkålen og tør den helt – brug salatslynge og et viskestykke. Riv bladene i mundrette stykker.',
-   '<strong>13:40</strong> Massér olien grundigt ind i bladene, og drys med salt og evt. paprika.',
-   '<strong>13:45</strong> Bag i airfryeren ved 150 °C i 5–7 min i små hold, så bladene ligger i et tyndt lag. Ryst kurven halvvejs.',
-   '<strong>14:15</strong> Læg chipsene på et fad uden låg eller folie – så holder de sig sprøde til middagen.'],
+  st:['<strong>13:45</strong> Vask grønkålen og tør den helt – brug salatslynge og et viskestykke. Riv bladene i mundrette stykker.',
+   '<strong>13:55</strong> Massér olien grundigt ind i bladene, og drys med salt og evt. paprika.',
+   '<strong>14:00</strong> Bag i airfryeren ved 150 °C i 5–7 min i små hold, så bladene ligger i et tyndt lag. Ryst kurven halvvejs.',
+   '<strong>14:30</strong> Læg chipsene på et fad uden låg eller folie – så holder de sig sprøde til middagen.'],
   nt:'Er de bløde, når de kommer ud? Giv dem 1–2 min ekstra. De bliver også sprødere, når de køler af.'},
  alle:{n:'Køkkenet',c:'#8b8580'}
 };
 const T=[
  {t:'9:30',e:'9:45',l:'dig',d:'alle',x:'Anden ud af køleskabet',m:'Tag hals og indmad ud til fonden.',lab:'Ud'},
- {t:'10:00',e:'12:00',l:'p1',d:'sauce',x:'Sæt andefonden over',m:'Brun hals og indmad (ikke leveren), tilsæt vand, løg og gulerod. Simrer 2 timer uden låg.',lab:'Andefond simrer'},
- {t:'10:00',e:'10:25',l:'dig',d:'and',x:'Rens, skold og fyld anden',m:'Pil de sidste fjer af, hæld kogende vand over, dup tør. På rist over bradepanden, fyld, gnid med olie og salt skindet.',lab:'Rens og fyld'},
- {t:'10:05',e:'10:25',l:'ovn',d:'alle',x:'Tænd ovnen: 200 °C varmluft',m:'Den skal være varm, når anden kommer ind.',lab:'Forvarm'},
- {t:'10:25',e:'11:55',l:'ovn',d:'and',x:'Anden i ovnen',m:'200 °C varmluft i 1,5 time.',lab:'And 1,5 t'},
- {t:'11:00',e:'11:15',l:'dig',d:'flaesk',x:'Flæskestegen ud af køleskabet',m:'Tjek at sværen er ridset helt ned til kødet.',lab:'Flæsk ud'},
- {t:'11:30',e:'11:45',l:'dig',d:'kogt',x:'Skræl kogekartofler',m:'Læg dem i en gryde med koldt vand.',lab:'Skræl'},
- {t:'11:45',e:'11:55',l:'dig',d:'flaesk',x:'Kog vand til flæskestegen',m:'Elkedlen på – det skal i fadet under sværen.',lab:'Vand'},
- {t:'11:55',e:'13:45',l:'ha',d:'and',x:'Anden ud – hviler under folie',m:'Hæld skyen fra bradepanden i en kande til saucen. Folie løst over.',r:1,lab:'Anden hviler'},
- {t:'11:55',e:'12:15',l:'ovn',d:'flaesk',x:'Flæskesteg ind, sværen nedad',m:'2 cm kogende vand i fadet, sværen ned. 200 °C varmluft i 20 min.',lab:'Svær ned'},
- {t:'12:00',e:'12:15',l:'p1',d:'sauce',x:'Si fonden',m:'Der skal være ca. 1 l. Stil gryden til side.',lab:'Si'},
- {t:'12:15',e:'13:45',l:'ovn',d:'flaesk',x:'Vend flæskestegen og salt sværen',m:'Sværen opad og vandret, salt i ridserne. 200 °C varmluft i 1,5 time.',lab:'Flæskesteg 1,5 t'},
- {t:'13:30',e:'13:45',l:'dig',d:'groen',x:'Klargør grønkål',m:'Vask, tør godt, riv i stykker og massér med olie og salt.',lab:'Grønkål'},
- {t:'13:45',e:'14:05',l:'ovn',d:'and',x:'Flæsk ud – anden i ovnen igen',m:'200 °C varmluft i 20 min – sprødt skind og varm igen.',lab:'And 20 min'},
- {t:'13:45',e:'14:15',l:'hb',d:'flaesk',x:'Flæskestegen hviler',m:'Utildækket, så sværen forbliver sprød.',r:1,lab:'Hviler'},
- {t:'13:45',e:'14:15',l:'af',d:'groen',x:'Grønkålschips i airfryeren',m:'150 °C, 5–7 min pr. hold, ryst halvvejs. Læg dem på et fad uden låg.',lab:'Grønkålschips'},
- {t:'14:05',e:'14:50',l:'ha',d:'and',x:'Anden ud – trækker 45 min',m:'Hæld den sidste sky fra til saucen. Folie løst over.',r:1,lab:'Anden trækker 45 min'},
- {t:'14:15',e:'14:30',l:'ovn',d:'flaesk',x:'Flæskestegen ind igen 15 min',m:'200 °C varmluft – varm igen og sprød svær.',lab:'Flæsk 15'},
- {t:'14:15',e:'14:45',l:'p2',d:'kogt',x:'Kog kartoflerne',m:'Salt i vandet, jævnt kog med låg i ca. 20 min.',lab:'Kog kartofler'},
- {t:'14:30',e:'14:45',l:'hb',d:'flaesk',x:'Flæskestegen ud – hviler',m:'Utildækket i 15 min.',r:1,lab:'Hviler'},
- {t:'14:30',e:'14:55',l:'p1',d:'sauce',x:'Lav saucen',m:'Skummet sky i fonden, jævn med maizena, fløde, ribsgelé og kulør.',lab:'Sauce'},
- {t:'14:35',e:'15:00',l:'p3',d:'brun',x:'Brun kartoflerne',m:'Glaskartofler i dørslag, lad dryppe af. Smelt sukker til gylden karamel, smør i, kartofler i.',lab:'Brunede'},
- {t:'14:45',e:'14:50',l:'dig',d:'flaesk',x:'Skær flæskestegen ud',m:'I skiver, sværen med.',lab:'Skær'},
- {t:'14:45',e:'15:00',l:'p4',d:'kogt',x:'Hold kartoflerne varme',m:'Låg på, på lav varme eller slukket plade.',r:1,lab:'Varm'},
- {t:'14:50',e:'15:00',l:'dig',d:'and',x:'Skær anden ud og anret',m:'Lår og bryst af, brystet i skiver. Kartofler og sauce i skåle, chips på bordet.',lab:'Skær and'}
+ {t:'10:00',e:'12:15',l:'p1',d:'sauce',x:'Sæt andefonden over',m:'Brun hals og indmad (ikke leveren), tilsæt vand, løg og gulerod. Simrer 2 timer uden låg.',lab:'Andefond simrer'},
+ {t:'10:00',e:'10:40',l:'dig',d:'and',x:'Rens, skold og fyld anden',m:'Pil de sidste fjer af, hæld kogende vand over, dup tør. På rist over bradepanden, fyld, gnid med olie og salt skindet.',lab:'Rens og fyld'},
+ {t:'10:05',e:'10:40',l:'ovn',d:'alle',x:'Tænd ovnen: 200 °C varmluft',m:'Den skal være varm, når anden kommer ind.',lab:'Forvarm'},
+ {t:'10:40',e:'12:10',l:'ovn',d:'and',x:'Anden i ovnen',m:'200 °C varmluft i 1,5 time.',lab:'And 1,5 t'},
+ {t:'11:15',e:'11:30',l:'dig',d:'flaesk',x:'Flæskestegen ud af køleskabet',m:'Tjek at sværen er ridset helt ned til kødet.',lab:'Flæsk ud'},
+ {t:'11:45',e:'12:00',l:'dig',d:'kogt',x:'Skræl kogekartofler',m:'Læg dem i en gryde med koldt vand.',lab:'Skræl'},
+ {t:'12:00',e:'12:10',l:'dig',d:'flaesk',x:'Kog vand til flæskestegen',m:'Elkedlen på – det skal i fadet under sværen.',lab:'Vand'},
+ {t:'12:10',e:'14:00',l:'ha',d:'and',x:'Anden ud – hviler under folie',m:'Hæld skyen fra bradepanden i en kande til saucen. Folie løst over.',r:1,lab:'Anden hviler'},
+ {t:'12:10',e:'12:30',l:'ovn',d:'flaesk',x:'Flæskesteg ind, sværen nedad',m:'2 cm kogende vand i fadet, sværen ned. 200 °C varmluft i 20 min.',lab:'Svær ned'},
+ {t:'12:15',e:'12:30',l:'p1',d:'sauce',x:'Si fonden',m:'Der skal være ca. 1 l. Stil gryden til side.',lab:'Si'},
+ {t:'12:30',e:'14:00',l:'ovn',d:'flaesk',x:'Vend flæskestegen og salt sværen',m:'Sværen opad og vandret, salt i ridserne. 200 °C varmluft i 1,5 time.',lab:'Flæskesteg 1,5 t'},
+ {t:'13:45',e:'14:00',l:'dig',d:'groen',x:'Klargør grønkål',m:'Vask, tør godt, riv i stykker og massér med olie og salt.',lab:'Grønkål'},
+ {t:'14:00',e:'14:20',l:'ovn',d:'and',x:'Flæsk ud – anden i ovnen igen',m:'200 °C varmluft i 20 min – sprødt skind og varm igen.',lab:'And 20 min'},
+ {t:'14:00',e:'14:30',l:'hb',d:'flaesk',x:'Flæskestegen hviler',m:'Utildækket, så sværen forbliver sprød.',r:1,lab:'Hviler'},
+ {t:'14:00',e:'14:30',l:'af',d:'groen',x:'Grønkålschips i airfryeren',m:'150 °C, 5–7 min pr. hold, ryst halvvejs. Læg dem på et fad uden låg.',lab:'Grønkålschips'},
+ {t:'14:20',e:'15:05',l:'ha',d:'and',x:'Anden ud – trækker 45 min',m:'Hæld den sidste sky fra til saucen. Folie løst over.',r:1,lab:'Anden trækker 45 min'},
+ {t:'14:30',e:'14:45',l:'ovn',d:'flaesk',x:'Flæskestegen ind igen 15 min',m:'200 °C varmluft – varm igen og sprød svær.',lab:'Flæsk 15'},
+ {t:'14:30',e:'15:00',l:'p2',d:'kogt',x:'Kog kartoflerne',m:'Salt i vandet, jævnt kog med låg i ca. 20 min.',lab:'Kog kartofler'},
+ {t:'14:45',e:'15:00',l:'hb',d:'flaesk',x:'Flæskestegen ud – hviler',m:'Utildækket i 15 min.',r:1,lab:'Hviler'},
+ {t:'14:45',e:'15:10',l:'p1',d:'sauce',x:'Lav saucen',m:'Skummet sky i fonden, jævn med maizena, fløde, ribsgelé og kulør.',lab:'Sauce'},
+ {t:'14:50',e:'15:15',l:'p3',d:'brun',x:'Brun kartoflerne',m:'Glaskartofler i dørslag, lad dryppe af. Smelt sukker til gylden karamel, smør i, kartofler i.',lab:'Brunede'},
+ {t:'15:00',e:'15:05',l:'dig',d:'flaesk',x:'Skær flæskestegen ud',m:'I skiver, sværen med.',lab:'Skær'},
+ {t:'15:00',e:'15:15',l:'p4',d:'kogt',x:'Hold kartoflerne varme',m:'Låg på, på lav varme eller slukket plade.',r:1,lab:'Varm'},
+ {t:'15:05',e:'15:15',l:'dig',d:'and',x:'Skær anden ud og anret',m:'Lår og bryst af, brystet i skiver. Kartofler og sauce i skåle, chips på bordet.',lab:'Skær and'}
 ];
 const L=[['dig','Dig'],['ovn','Ovn'],['ha','Hviler · and'],['hb','Hviler · flæsk'],['af','Airfryer'],['p1','Plade 1'],['p2','Plade 2'],['p3','Plade 3'],['p4','Plade 4']];
 const LN={dig:'Dig',ovn:'Ovn',ha:'Køkkenbord',hb:'Køkkenbord',af:'Airfryer',p1:'Plade 1',p2:'Plade 2',p3:'Plade 3',p4:'Plade 4'};
 const mm=s=>{const[a,b]=s.split(':');return a*60+ +b};
 T.forEach((s,i)=>{s.id='s'+i;s.a=mm(s.t);s.b=mm(s.e)});
 T.sort((x,y)=>x.a-y.a||x.b-y.b);
-const A=mm('9:15'),B=mm('15:10'),EAT=mm('15:00'),pc=v=>((v-A)/(B-A)*100).toFixed(2)+'%';
+const A=mm('9:15'),B=mm('15:25'),EAT=mm('15:15'),pc=v=>((v-A)/(B-A)*100).toFixed(2)+'%';
 const $=i=>document.getElementById(i);
 const cv=d=>`--c:${D[d].c};${D[d].fg?'--fg:'+D[d].fg:''}`;
 const esc=v=>String(v);
@@ -296,7 +296,7 @@ const dur=m=>{m=Math.max(0,m);if(m>=60){const h=Math.floor(m/60);return `${h} t 
 function gantt(){
  let h='<div class="hours"><div></div><div>';
  for(let t=10*60;t<=14*60;t+=60)h+=`<span style="left:${pc(t)}">${t/60}:00</span>`;
- h+=`<span style="left:${pc(EAT)};color:var(--acc)">15:00</span></div></div>`;
+ h+=`<span style="left:${pc(EAT)};color:var(--acc)">15:15</span></div></div>`;
  h+=L.map(([k,a])=>`<div class="row"><div class="lab">${a}</div><div class="trk">`+T.filter(s=>s.l===k).map(s=>
   `<button class="blk${s.r?' rest':''}" id="g${s.id}" style="left:${pc(s.a)};width:calc(${((s.b-s.a)/(B-A)*100).toFixed(2)}% - 3px);${cv(s.d)}" data-open="${s.id}" title="${s.t}–${s.e} ${s.x}">${s.lab||s.x}</button>`).join('')+'</div></div>').join('');
  h+='<div class="gl">';for(let t=10*60;t<=15*60;t+=60)h+=`<i style="left:${pc(t)}"></i>`;
@@ -310,7 +310,7 @@ function list(){
   <button class="ck" data-tog="${s.id}" aria-label="Afkryds: ${s.x}"><i></i></button>
   <time>${s.t}</time>
   <button class="tx" data-open="${s.id}"><span class="dot"></span>${s.x}</button></li>`).join('')+
-  '<li class="eatrow"><span>15:00</span><span>Velbekomme</span></li>';
+  '<li class="eatrow"><span>15:15</span><span>Velbekomme</span></li>';
 }
 
 /* cards */
@@ -349,7 +349,7 @@ function render(force){
   $('lateL').innerHTML=c.late.length?`<h2>Ikke krydset af <small>${c.late.length} trin</small></h2><ol class="list lt">`+c.late.map(s=>`<li class="li late" style="${cv(s.d)}"><button class="ck" data-tog="${s.id}" aria-label="Afkryds: ${s.x}"><i></i></button><time>${s.t}</time><button class="tx" data-open="${s.id}"><span class="dot"></span>${s.x}</button></li>`).join('')+'</ol>':'';
   $('nowL').innerHTML=c.now.length?c.now.map(s=>nowCard(s,m)).join(''):
    `<div class="empty">${m>=EAT?'Alt er klaret. Velbekomme og god jul!':'Intet at gøre lige nu. Næste trin står herunder.'}</div>`;
-  $('nextL').innerHTML=c.next.length?c.next.map(nextCard).join(''):`<div class="empty">Ikke flere trin. Spisetid kl. 15:00.</div>`;
+  $('nextL').innerHTML=c.next.length?c.next.map(nextCard).join(''):`<div class="empty">Ikke flere trin. Spisetid kl. 15:15.</div>`;
   $('tmWrap').innerHTML=c.tm.length?'<h2>Kører nu</h2>'+c.tm.map(s=>`<div class="tm" style="${cv(s.d)}"><b>${s.lab||s.x}</b><span>${LN[s.l]} · færdig kl. ${s.e}</span><div class="c" data-tm="${s.id}"></div><div class="pb"><i data-tp="${s.id}"></i></div></div>`).join(''):'';
   T.forEach(s=>{
    const li=$('l'+s.id),g=$('g'+s.id),d=isDone(s),act=!d&&s.a<=m&&m<s.b,late=!d&&m>=s.b;
@@ -364,7 +364,7 @@ function render(force){
 function tick(m,c){
  const d=new Date();
  $('clk').textContent=p2(d.getHours())+':'+p2(d.getMinutes());
- if(m<EAT){$('eatl').textContent='Spisning om';$('eatc').textContent=dur(EAT-m)}else{$('eatl').textContent='Kl. 15:00';$('eatc').textContent='Velbekomme'}
+ if(m<EAT){$('eatl').textContent='Spisning om';$('eatc').textContent=dur(EAT-m)}else{$('eatl').textContent='Kl. 15:15';$('eatc').textContent='Velbekomme'}
  const nl=$('nline');if(m>=A&&m<=B){nl.hidden=false;nl.style.left=pc(m)}else nl.hidden=true;
  c.now.forEach(s=>{const el=document.querySelector(`[data-cnt="${s.id}"]`),pb=document.querySelector(`[data-pb="${s.id}"]`);if(!el)return;
   if(m<s.b){el.innerHTML=`${dur(s.b-m)}<small>tilbage</small>`;pb.style.width=Math.min(100,(m-s.a)/(s.b-s.a)*100)+'%'}
