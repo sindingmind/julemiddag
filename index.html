@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Julemiddag kl. 15:00</title>
+<meta name="claude:search" content="En køkken-app til iPad med tidsplanen for julemiddagen onsdag den 23. december med servering kl. 15:00: and, flæskesteg, brunede og kogte kartofler, sauce og grønkålschips. Den viser hvad der skal gøres nu, nedtælling til næste trin, timere for det der står i ovnen, et overblik over ovn, airfryer og kogeplader, og trin kan krydses af. Bordeaux header med stille snefald og en blinkende lyskæde, en julemand i kane der flyver forbi, og en stille vinterskov med snefald nederst, som en kogetimer eller køkkenplan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f0eb,#13110f);--panel:light-dark(#ffffff,#1d1a17);--ink:light-dark(#1b1816,#efe9e2);--mut:light-dark(#77706a,#a59d94);
+--hd:light-dark(#4a1720,#2e0f15);--acc:light-dark(#5e1d29,#c9a36a);--brass:#c9a36a;--line:light-dark(#e7e1d9,#2f2a25);--soft:light-dark(#f6f3ef,#26221e);--late:light-dark(#b23a3a,#e07a72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"tnum" 1,"cv11" 1;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+.hd{background:var(--hd);color:#f4ede4;display:flex;align-items:center;gap:12px 32px;flex-wrap:wrap;padding:14px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left))}
+.hd h1{font-size:clamp(24px,2.8vw,32px);font-weight:600}
+.hd .sub{font-size:14px;color:#cdbfb2;margin-top:2px}
+.hd .eat{margin-left:auto;text-align:right}
+.hd .eat small{display:block;font-size:13px;color:#cdbfb2}
+.hd .eat b{font-family:"Inter Tight",sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:500;letter-spacing:-.01em}
+.clk{font-family:"Inter Tight",sans-serif;font-size:clamp(34px,4.2vw,48px);font-weight:300;letter-spacing:-.03em;padding-left:28px;border-left:1px solid rgba(255,255,255,.18)}
+.tools{display:flex;gap:8px}
+.tools button{min-height:44px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:0 16px;background:transparent;color:#f4ede4;font-weight:500;font-size:14px}
+.tools button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1b1816}
+
+.ov{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 24px 8px;overflow-x:auto}
+.gantt{min-width:730px;position:relative}
+.row{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center}
+.row .lab{font-size:13px;font-weight:500;color:var(--mut);line-height:1.1}
+.trk{position:relative;height:25px}
+.blk{position:absolute;top:3px;bottom:3px;border-radius:5px;padding:0 7px;font-size:13px;font-weight:500;display:flex;align-items:center;overflow:hidden;white-space:nowrap;border:0;color:var(--fg,#fff);background:var(--c)}
+.blk.rest{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 45%,transparent) 0 2px,transparent 2px 7px);color:var(--ink);box-shadow:inset 0 0 0 1px var(--c)}
+.blk.done{opacity:.28}
+.blk.act{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--brass)}
+.hours{display:grid;grid-template-columns:92px minmax(0,1fr);height:20px}
+.hours div{position:relative}
+.hours span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mut);font-weight:500}
+.gl{position:absolute;left:92px;right:0;top:20px;bottom:0;pointer-events:none}
+.gl i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line)}
+.gl .e{border-left:2px solid var(--acc)}
+.gl .n{border-left:2px solid var(--brass);z-index:2}
+
+.mn{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:20px 24px 0;min-height:0}
+.col{overflow-y:auto;min-height:0;padding-bottom:40px;-webkit-overflow-scrolling:touch}
+.mn h2{font-size:15px;font-weight:600;margin:6px 0 12px;display:flex;align-items:baseline;gap:10px;letter-spacing:0;color:var(--ink)}
+.mn h2 small{font-family:Inter,sans-serif;font-size:14px;font-weight:400;color:var(--mut)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.card .top{background:color-mix(in srgb,var(--c) 13%,var(--panel));padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.card .top h3{margin:4px 0 0;font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.2vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.card .top .t{font-size:13px;font-weight:500;color:var(--mut);display:flex;align-items:center;gap:8px}
+.card .top .t::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card .cnt{font-family:"Inter Tight",sans-serif;font-size:clamp(34px,4.4vw,48px);font-weight:300;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.card .cnt small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.card .bd{padding:16px 20px 18px}
+.card .bd p{margin:0 0 14px;color:var(--ink)}
+.card .pb{height:4px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:16px}
+.card .pb i{display:block;height:100%;background:var(--c)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ok{min-height:56px;padding:0 26px;border:0;border-radius:12px;background:var(--acc);color:light-dark(#fff,#1b1816);font-weight:600;font-size:17px}
+.ghost{min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:500;font-size:15px}
+.chip{font-size:13px;font-weight:500;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.late-t{color:var(--late)}
+.card.next .top{background:var(--panel);border-bottom:1px solid var(--line)}
+.card.next .top .dot{display:none}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:16px;padding:22px;color:var(--mut);margin-bottom:14px}
+
+.tm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.tm b{font-size:15px;font-weight:600}
+.tm span{font-size:13px;color:var(--mut)}
+.tm .c{grid-row:1/3;grid-column:2;font-family:"Inter Tight",sans-serif;font-size:28px;font-weight:300;letter-spacing:-.02em}
+.tm .pb{grid-column:1/-1;height:3px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:8px}
+.tm .pb i{display:block;height:100%;background:var(--c)}
+
+.list{list-style:none;margin:0;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.li{display:grid;grid-template-columns:54px 56px minmax(0,1fr);align-items:center;border-top:1px solid var(--line);min-height:54px}
+.li:first-child{border-top:0}
+.li .ck{width:54px;height:54px;border:0;background:none;display:grid;place-items:center}
+.li .ck i{width:24px;height:24px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--mut) 70%,transparent);display:grid;place-items:center;font-style:normal;font-weight:700;color:light-dark(#fff,#1b1816);font-size:14px}
+.li.done .ck i{background:var(--acc);border-color:var(--acc)}
+.li time{font-weight:500;color:var(--mut);font-size:15px}
+.li .tx{border:0;background:none;text-align:left;padding:8px 14px 8px 0;font-size:15px;font-weight:500;display:flex;align-items:center;gap:10px;min-height:54px}
+.li .tx .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.li.done .tx{text-decoration:line-through;color:var(--mut)}
+.li.act{background:color-mix(in srgb,var(--brass) 16%,transparent)}
+.li.act time{color:var(--ink)}
+.li.late:not(.done) time{color:var(--late)}
+.lt{margin-bottom:20px;border-color:color-mix(in srgb,var(--late) 45%,var(--line))}
+.eatrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--hd);color:#f4ede4;font-family:"Inter Tight",sans-serif;font-size:18px;font-weight:500}
+
+.sheet{position:fixed;inset:0;background:rgba(15,10,8,.5);backdrop-filter:blur(3px);display:grid;place-items:center;padding:20px;z-index:20}
+.sheet[hidden]{display:none}
+.sh{background:var(--panel);border-radius:20px;width:min(880px,100%);max-height:100%;overflow:auto}
+.sh .top{background:color-mix(in srgb,var(--c) 13%,var(--panel));padding:18px 24px;display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:0}
+.sh h3{margin:0;font-family:"Inter Tight",sans-serif;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.sh .x{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:var(--panel);font-size:22px}
+.sh .bd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;padding:20px 24px 26px}
+.sh h4{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh ul{list-style:none;margin:0;padding:0}.sh ul li{padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sh ul b{font-weight:600}
+.sh ol{margin:0;padding-left:20px}.sh ol li{margin-bottom:10px;font-size:15px}
+.sh ol strong{font-weight:600}
+.sh .note{grid-column:1/-1;color:var(--mut);font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:12px}
+.gst{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.gst button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b1816;color:#f4ede4;border-radius:14px;padding:8px 8px 8px 18px;display:flex;gap:14px;align-items:center;z-index:30;box-shadow:0 12px 32px rgba(0,0,0,.25);max-width:calc(100% - 32px);font-size:15px}
+.toast[hidden]{display:none}
+.toast button{min-height:44px;border:0;border-radius:10px;padding:0 16px;background:var(--brass);color:#1b1816;font-weight:600}
+.flash{animation:fl 1.4s 3}
+@keyframes fl{50%{background:#7a2a36}}
+
+.hd{position:relative;overflow:hidden;padding-bottom:22px}
+.hd>:not(.fx){position:relative;z-index:1}
+.fx{position:absolute;pointer-events:none;z-index:0}
+#snow{inset:0;width:100%;height:100%}
+#garl{left:0;right:0;bottom:0;width:100%;height:26px;overflow:visible}
+#garl path{fill:none;stroke:rgba(201,163,106,.45);stroke-width:1}
+#garl circle{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.ground{position:relative;height:56px;pointer-events:none;z-index:0;overflow-x:clip;
+ --tf:light-dark(#e8e2d9,#1b1815);--tn:light-dark(#ddd4c7,#24201c);--sn:light-dark(#fbf9f6,#2c2824)}
+.ground svg{position:absolute;bottom:0;left:0;height:160px}
+.ground .far{width:200%;animation:dr 240s linear infinite}
+.ground .near{width:100%}
+.ground .star{fill:var(--brass);animation:tw 3.2s ease-in-out infinite}
+@keyframes dr{to{transform:translateX(-50%)}}
+#gsnow{position:absolute;left:0;bottom:0;width:100%;height:160px}
+.ov,.mn{position:relative;z-index:1}
+.santa{top:0;left:0;width:150px;height:39px;animation:fly 55s linear infinite;animation-delay:4s;transform:translate(-200px,40px)}
+.santa .bob{animation:bob 1.4s ease-in-out infinite}
+.santa .nose{animation:tw 1s ease-in-out infinite}
+@keyframes fly{0%{transform:translate(-200px,44px)}30%{transform:translate(calc(100vw + 40px),4px)}100%{transform:translate(calc(100vw + 40px),4px)}}
+@keyframes bob{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.santa{display:none}}
+@media(max-width:700px){
+ body{display:block;overflow:auto}
+ .mn{grid-template-columns:minmax(0,1fr);padding:16px}
+ .col{overflow:visible}
+ .hd .eat{margin-left:0;text-align:left}
+ .clk{border:0;padding-left:0}
+ .sh .bd{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <canvas class="fx" id="snow" aria-hidden="true"></canvas>
+  <svg class="fx" id="garl" aria-hidden="true"></svg>
+  <svg class="fx santa" viewBox="0 0 172 44" aria-hidden="true"><g class="bob"><path d="M36 15 L110 23 M36 15 L155 22" stroke="#f4ede4" stroke-opacity=".55" stroke-width=".8" fill="none"/><g fill="#c9a36a"><ellipse cx="108" cy="26" rx="11" ry="5"/><path d="M115 24 L122 15 L125 17 L119 26Z"/><ellipse cx="125" cy="14" rx="4.2" ry="2.6"/><path d="M98 25 l-4 -3" stroke="#c9a36a" stroke-width="1.6"/><g stroke="#c9a36a" stroke-width="1.7" stroke-linecap="round" class="legs"><path d="M101 29 l-5 8"/><path d="M104 30 l2 8"/><path d="M114 30 l5 7"/><path d="M116 29 l-3 8"/></g><path d="M123 12 l-2 -6 m1 3 l-3 -1.5 M126 12 l1.5 -6 m-.7 3 l3 -1" stroke="#c9a36a" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="26" rx="11" ry="5"/><path d="M157 24 L164 15 L167 17 L161 26Z"/><ellipse cx="167" cy="14" rx="4.2" ry="2.6"/><path d="M140 25 l-4 -3" stroke="#c9a36a" stroke-width="1.6"/><g stroke="#c9a36a" stroke-width="1.7" stroke-linecap="round" class="legs"><path d="M143 29 l-5 8"/><path d="M146 30 l2 8"/><path d="M156 30 l5 7"/><path d="M158 29 l-3 8"/></g><path d="M165 12 l-2 -6 m1 3 l-3 -1.5 M168 12 l1.5 -6 m-.7 3 l3 -1" stroke="#c9a36a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle class="nose" cx="171.5" cy="14" r="1.8" fill="#ff5a4f"/></g><circle cx="15" cy="16" r="6.5" fill="#9c7a52"/><circle cx="27" cy="17" r="7.5" fill="#e8857c"/><circle cx="30" cy="8.5" r="4" fill="#f3d6c2"/><ellipse cx="32" cy="12" rx="3.6" ry="3.2" fill="#f4ede4"/><path d="M26 8 Q29 1 34 3.5 L38 8Z" fill="#e8857c"/><circle cx="38.5" cy="8" r="1.7" fill="#f4ede4"/><path d="M7 34 L9 20 H42 Q50 20 52 34Z" fill="#c9a36a"/><path d="M9 25 H46" stroke="#4a1720" stroke-opacity=".35" stroke-width="1"/><path d="M1 37 H52 Q60 37 58 30" stroke="#c9a36a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 34 v3 M44 34 v3" stroke="#c9a36a" stroke-width="2"/></g></svg>
+  <div><h1>Julemiddag kl. 15:00</h1><div class="sub">Onsdag 23. december</div></div>
+  <div class="eat"><small id="eatl">Spisning om</small><b id="eatc">–</b></div>
+  <div class="clk" id="clk">--:--</div>
+  <div class="tools">
+    <button id="snd" aria-pressed="false">Lyd fra</button>
+    <button id="wake" aria-pressed="false">Skærm tændt</button>
+  </div>
+</header>
+
+<section class="ov" aria-label="Overblik over ovn, airfryer og kogeplader"><div class="gantt" id="gantt"></div></section>
+
+<main class="mn">
+  <div class="col" id="colA">
+    <div id="lateL"></div>
+    <h2>Gør nu</h2>
+    <div id="nowL"></div>
+    <h2>Næste</h2>
+    <div id="nextL"></div>
+  </div>
+  <div class="col" id="colB">
+    <div id="tmWrap"></div>
+    <h2>Hele dagen <small id="prog"></small></h2>
+    <ol class="list" id="list"></ol>
+  </div>
+</main>
+
+<div class="ground" aria-hidden="true"><svg class="far" id="gfar" preserveAspectRatio="none"></svg><svg class="near" id="gnear" preserveAspectRatio="none"></svg><canvas id="gsnow"></canvas></div>
+
+<div class="sheet" id="sheet" hidden><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Fortryd</button></div>
+
+<script>
+{
+const D={
+ and:{n:'Helstegt juleand',c:'#8a4b2f',w:'Ovn 11:55–13:25 + 13:55–14:15',s:'Dine egne tider: 200 °C varmluft, to omgange',
+  ing:[[null,'','1 and (ca. 3 kg)',(n)=>n>8?'2 ænder (ca. 3 kg hver)':'1 and (ca. 3 kg)'],[2,'stk','syrlige æbler','and'],[150,'g','svesker uden sten','and'],[4,'stk','kviste frisk timian','and'],[2,'spsk','olie','and'],[1,'spsk','groft salt','and'],[null,'','friskkværnet peber'],[null,'','kogende vand til skoldning']],
+  st:['<strong>10:30</strong> Tag anden ud af køleskabet. Tag hals og indmad ud – de skal i fonden.',
+   '<strong>11:00</strong> Rens anden og pil de sidste fjer af. Hæld kogende vand over hele anden, og dup den tør.',
+   '<strong>11:20</strong> Sæt anden på en rist med bradepanden nedenunder. Fyld den med æble i både, svesker og timian, og luk med et kødspyd.',
+   '<strong>11:35</strong> Gnid anden ind i olie og salt skindet godt. Tænd ovnen på 200 °C varmluft.',
+   '<strong>11:55</strong> Anden i den forvarmede ovn i 1,5 time.',
+   '<strong>13:25</strong> Tag anden ud og lad den hvile i 30 min. Hæld skyen fra bradepanden i en kande til saucen.',
+   '<strong>13:55</strong> Anden i ovnen igen ved 200 °C i 20 min, så skindet bliver sprødt.',
+   '<strong>14:15</strong> Tag anden ud. Lad den trække og hvile i 45 min. Hæld den sidste sky fra til saucen.',
+   '<strong>14:45</strong> Skær anden ud: lår og bryst af, brystet i skiver. Fyldet serveres ved siden af.'],
+  nt:'Fedtet der flyder ovenpå skyen er guld værd: hæld det på et glas og brug det til stegte kartofler i juledagene.'},
+ flaesk:{n:'Flæskesteg',c:'#c07a4a',fg:'#1d1112',w:'Ovn 12:25–14:15',s:'Dine egne tider: svær ned, så svær op',
+  ing:[[1500,'g','svinekam med svær'],[1.5,'spsk','groft salt'],[null,'','kogende vand til fadet'],[6,'stk','laurbærblade (kan undværes)'],[null,'','friskkværnet peber']],
+  st:['<strong>12:00</strong> Tag stegen ud af køleskabet. Tjek at sværen er ridset helt ned til kødet – ellers så gør det nu med en skarp kniv.',
+   '<strong>12:25</strong> Kom 2 cm kogende vand i et ovnfast fad, og læg stegen med sværen nedad. Sæt den i ovnen sammen med anden: 200 °C varmluft i 20 min.',
+   '<strong>12:45</strong> Vend stegen, så sværen vender opad. Dup sværen tør, og gnid salt godt ned i ridserne (stik evt. laurbær ned i dem). Læg sammenkrøllet folie under, så sværen ligger vandret.',
+   '<strong>12:45–14:15</strong> Steg ved 200 °C varmluft i 1,5 time.',
+   '<strong>14:15</strong> Tag stegen ud sammen med anden. Lad den trække og hvile <em>utildækket</em> i 30–45 min, så sværen forbliver sprød.',
+   '<strong>14:45</strong> Skær stegen i skiver.'],
+  nt:'Nødplan: Vil et stykke svær ikke poppe, så skær det fra og giv det 3–5 min i airfryeren ved 200 °C – airfryeren er fri efter 14:15.'},
+ brun:{n:'Brunede kartofler',c:'#c9a14a',fg:'#1d1112',w:'Plade 3, 14:35–15:00',s:'Blanke og karamelliserede',
+  ing:[[1000,'g','glaskartofler (afdryppet vægt, ca. 2 store glas)'],[75,'g','sukker'],[40,'g','smør']],
+  st:['<strong>14:15</strong> Hæld glaskartoflerne i et dørslag, skyl dem i koldt vand og lad dem dryppe godt af. De er allerede kogte og skal kun varmes og glaseres.',
+   '<strong>14:35</strong> Drys sukkeret jævnt på en stor pande ved middel varme. Rør ikke i det, men vip panden, til det er smeltet og gyldent som honning.',
+   '<strong>14:40</strong> Kom smørret i og rør, til karamellen er samlet. Kom kartoflerne i – den smule vand, der sidder på dem, gør karamellen blank.',
+   '<strong>14:40–15:00</strong> Vend kartoflerne forsigtigt i karamellen ved jævn varme, til de er gennemvarme og har et blankt lag.'],
+  nt:'Bliver karamellen for mørk, så tag panden af varmen et øjeblik – den kan nå at blive bitter på få sekunder. Vend glaskartoflerne forsigtigt, de er mere skrøbelige end hjemmekogte.'},
+ kogt:{n:'Kogte kartofler',c:'#cdbf9f',fg:'#1d1112',w:'Plade 2, 14:15–14:45',s:'Den klassiske',
+  ing:[[1200,'g','kartofler'],[1,'tsk','salt'],[null,'','hakket persille (kan undværes)']],
+  st:['<strong>12:00</strong> Skræl kartoflerne, del store i to, og læg dem i en gryde med koldt vand, så de ikke bliver brune.',
+   '<strong>14:15</strong> Tilsæt salt og bring i kog. Skru ned til jævnt kog med låg på.',
+   '<strong>14:40</strong> Stik i en kartoffel – den skal glide af kniven. Hæld vandet fra.',
+   '<strong>14:45</strong> Sæt låget på og lad dem damptørre på den slukkede plade. Drys med persille lige før servering.'],
+  nt:'Plade 4 er reserve: Brug den til at holde kartoflerne varme, hvis noget andet trækker ud.'},
+ sauce:{n:'Sauce',c:'#4b2e22',w:'Plade 1, fond 11:00 – sauce 14:30',s:'Brun julesauce på andefond',
+  ing:[[null,'','hals og indmad fra anden (ikke leveren)'],[1,'stk','løg'],[1,'stk','gulerod'],[15,'dl','vand'],[null,'','sky fra and og flæskesteg'],[3,'spsk','maizena'],[2,'dl','fløde'],[1,'spsk','ribsgelé'],[null,'','kulør, salt og peber']],
+  st:['<strong>11:00</strong> Brun halsen og indmaden i en gryde på plade 1. Tilsæt løg og gulerod i grove stykker og vandet. Lad det simre uden låg i 2 timer.',
+   '<strong>13:00</strong> Si fonden og stil gryden til side. Der skal være ca. 1 l.',
+   '<strong>14:30</strong> Skum fedtet af skyen fra anden (både fra 13:25 og 14:15) og evt. flæskestegen, og kom skyen i fonden. Bring i kog.',
+   '<strong>14:35</strong> Rør maizena ud i lidt koldt vand og pisk det i, til saucen tykner. Tilsæt fløde og ribsgelé.',
+   '<strong>14:45</strong> Smag til med salt, peber og kulør. Hold saucen varm ved lav varme til servering.'],
+  nt:'Leveren giver en bitter fond – steg den hellere på panden som en lille kokkens godbid.'},
+ groen:{n:'Grønkålschips',c:'#4f6b4a',w:'Airfryer 13:45–14:15',s:'Sprøde og salte',
+  ing:[[200,'g','grønkål uden stilke'],[2,'spsk','olivenolie'],[1,'tsk','flagesalt'],[0.5,'tsk','røget paprika (kan undværes)']],
+  st:['<strong>13:30</strong> Vask grønkålen og tør den helt – brug salatslynge og et viskestykke. Riv bladene i mundrette stykker.',
+   '<strong>13:40</strong> Massér olien grundigt ind i bladene, og drys med salt og evt. paprika.',
+   '<strong>13:45</strong> Bag i airfryeren ved 150 °C i 5–7 min i små hold, så bladene ligger i et tyndt lag. Ryst kurven halvvejs.',
+   '<strong>14:15</strong> Læg chipsene på et fad uden låg eller folie – så holder de sig sprøde til middagen.'],
+  nt:'Er de bløde, når de kommer ud? Giv dem 1–2 min ekstra. De bliver også sprødere, når de køler af.'},
+ alle:{n:'Køkkenet',c:'#8b8580'}
+};
+const T=[
+ {t:'10:30',e:'10:45',l:'dig',d:'alle',x:'Anden ud af køleskabet',m:'Tag hals og indmad ud til fonden.',lab:'Ud'},
+ {t:'11:00',e:'13:00',l:'p1',d:'sauce',x:'Sæt andefonden over',m:'Brun hals og indmad (ikke leveren), tilsæt vand, løg og gulerod. Simrer 2 timer uden låg.',lab:'Andefond simrer'},
+ {t:'11:00',e:'11:35',l:'dig',d:'and',x:'Rens, skold og fyld anden',m:'Pil de sidste fjer af, hæld kogende vand over, dup tør. På rist over bradepanden, fyld med æble, svesker og timian.',lab:'Rens og fyld'},
+ {t:'11:35',e:'11:55',l:'oa',d:'alle',x:'Tænd ovnen: 200 °C varmluft',m:'Gnid imens anden ind i olie og salt skindet.',lab:'Forvarm'},
+ {t:'11:55',e:'13:25',l:'oa',d:'and',x:'Anden i ovnen',m:'200 °C varmluft i 1,5 time.',lab:'Anden i ovnen'},
+ {t:'12:00',e:'12:20',l:'dig',d:'kogt',x:'Skræl kogekartofler',m:'Læg dem i koldt vand. Tag flæskestegen ud og tjek at sværen er ridset.',lab:'Skræl'},
+ {t:'12:25',e:'12:45',l:'ob',d:'flaesk',x:'Flæskesteg i ovnen, sværen nedad',m:'2 cm kogende vand i fadet, sværen ned. 200 °C varmluft i 20 min.',lab:'Svær ned'},
+ {t:'12:45',e:'14:15',l:'ob',d:'flaesk',x:'Vend flæskestegen og salt sværen',m:'Sværen opad og vandret, salt i ridserne. 200 °C varmluft i 1,5 time.',lab:'Flæskesteg, svær op'},
+ {t:'13:00',e:'13:15',l:'p1',d:'sauce',x:'Si fonden',m:'Der skal være ca. 1 l. Stil gryden til side.',lab:'Si'},
+ {t:'13:25',e:'13:55',l:'oa',d:'and',x:'Anden ud – hviler 30 min',m:'Hæld skyen fra bradepanden i en kande til saucen.',r:1,lab:'Hviler'},
+ {t:'13:30',e:'13:45',l:'dig',d:'groen',x:'Klargør grønkål',m:'Vask, tør godt, riv i stykker og massér med olie og salt.',lab:'Grønkål'},
+ {t:'13:45',e:'14:15',l:'af',d:'groen',x:'Grønkålschips i airfryeren',m:'150 °C, 5–7 min pr. hold, ryst halvvejs. Læg dem på et fad uden låg.',lab:'Grønkålschips'},
+ {t:'13:55',e:'14:15',l:'oa',d:'and',x:'Anden i ovnen igen',m:'200 °C varmluft i 20 min, så skindet bliver sprødt.',lab:'20 min'},
+ {t:'14:15',e:'14:45',l:'p2',d:'kogt',x:'Kog kartoflerne',m:'Salt i vandet, jævnt kog med låg i ca. 20 min.',lab:'Kog kartofler'},
+ {t:'14:15',e:'15:00',l:'oa',d:'and',x:'Begge stege ud – hviler 45 min',m:'Folie over anden, flæskestegen utildækket. Hæld den sidste sky fra til saucen.',r:1,lab:'Hviler 45 min'},
+ {t:'14:15',e:'15:00',l:'ob',d:'flaesk',x:'Flæskestegen hviler',m:'Utildækket, så sværen forbliver sprød.',r:1,lab:'Hviler'},
+ {t:'14:30',e:'14:55',l:'p1',d:'sauce',x:'Lav saucen',m:'Skummet sky i fonden, jævn med maizena, fløde, ribsgelé og kulør. Smag til.',lab:'Sauce'},
+ {t:'14:35',e:'15:00',l:'p3',d:'brun',x:'Brun kartoflerne',m:'Glaskartofler i dørslag, lad dryppe af. Smelt sukker til gylden karamel, smør i, kartofler i.',lab:'Brunede'},
+ {t:'14:45',e:'15:00',l:'p4',d:'kogt',x:'Hold kartoflerne varme',m:'Låg på, på lav varme eller slukket plade.',r:1,lab:'Varm'},
+ {t:'14:45',e:'15:00',l:'dig',d:'alle',x:'Skær ud og anret',m:'And og flæskesteg skæres ud, kartofler og sauce i skåle, chips på bordet.',lab:'Anret'}
+];
+const L=[['dig','Dig'],['oa','Ovn · and'],['ob','Ovn · flæsk'],['af','Airfryer'],['p1','Plade 1'],['p2','Plade 2'],['p3','Plade 3'],['p4','Plade 4']];
+const LN={dig:'Dig',oa:'Ovn',ob:'Ovn',af:'Airfryer',p1:'Plade 1',p2:'Plade 2',p3:'Plade 3',p4:'Plade 4'};
+const mm=s=>{const[a,b]=s.split(':');return a*60+ +b};
+T.forEach((s,i)=>{s.id='s'+i;s.a=mm(s.t);s.b=mm(s.e)});
+T.sort((x,y)=>x.a-y.a||x.b-y.b);
+const A=mm('10:15'),B=mm('15:10'),EAT=mm('15:00'),pc=v=>((v-A)/(B-A)*100).toFixed(2)+'%';
+const $=i=>document.getElementById(i);
+const cv=d=>`--c:${D[d].c};${D[d].fg?'--fg:'+D[d].fg:''}`;
+const esc=v=>String(v);
+
+let st={n:8,done:[]};
+try{const j=JSON.parse(localStorage.getItem('jul23app')||'null');if(j)st=Object.assign(st,j)}catch(e){}
+const save=()=>{try{localStorage.setItem('jul23app',JSON.stringify(st))}catch(e){}};
+const isDone=s=>st.done.includes(s.id);
+
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+const p2=n=>String(n).padStart(2,'0');
+const dur=m=>{m=Math.max(0,m);if(m>=60){const h=Math.floor(m/60);return `${h} t ${p2(Math.floor(m%60))} min`}const s=Math.floor(m*60);return `${Math.floor(s/60)}:${p2(s%60)}`};
+
+/* gantt */
+function gantt(){
+ let h='<div class="hours"><div></div><div>';
+ for(let t=11*60;t<=14*60;t+=60)h+=`<span style="left:${pc(t)}">${t/60}:00</span>`;
+ h+=`<span style="left:${pc(EAT)};color:var(--acc)">15:00</span></div></div>`;
+ h+=L.map(([k,a])=>`<div class="row"><div class="lab">${a}</div><div class="trk">`+T.filter(s=>s.l===k).map(s=>
+  `<button class="blk${s.r?' rest':''}" id="g${s.id}" style="left:${pc(s.a)};width:calc(${((s.b-s.a)/(B-A)*100).toFixed(2)}% - 3px);${cv(s.d)}" data-open="${s.id}" title="${s.t}–${s.e} ${s.x}">${s.lab||s.x}</button>`).join('')+'</div></div>').join('');
+ h+='<div class="gl">';for(let t=11*60;t<=15*60;t+=60)h+=`<i style="left:${pc(t)}"></i>`;
+ h+=`<i class="e" style="left:${pc(EAT)}"></i><i class="n" id="nline" hidden></i></div>`;
+ $('gantt').innerHTML=h;
+}
+
+/* list */
+function list(){
+ $('list').innerHTML=T.map(s=>`<li class="li" id="l${s.id}" style="${cv(s.d)}">
+  <button class="ck" data-tog="${s.id}" aria-label="Afkryds: ${s.x}"><i></i></button>
+  <time>${s.t}</time>
+  <button class="tx" data-open="${s.id}"><span class="dot"></span>${s.x}</button></li>`).join('')+
+  '<li class="eatrow"><span>15:00</span><span>Velbekomme</span></li>';
+}
+
+/* cards */
+const chip=s=>`<span class="chip">${LN[s.l]}</span>`;
+const rbtn=s=>s.d!=='alle'?`<button class="ghost" data-recipe="${s.d}">Opskrift: ${D[s.d].n}</button>`:'';
+function nowCard(s,m){
+ const late=m>=s.b;
+ return `<div class="card${late?' late':''}" style="${cv(s.d)}" id="c${s.id}">
+  <div class="top"><div><div class="t">${s.t}–${s.e}</div><h3>${s.x}</h3></div>
+   <div class="cnt" data-cnt="${s.id}"></div></div>
+  <div class="bd"><div class="pb"><i data-pb="${s.id}"></i></div><p>${s.m}</p>
+   <div class="acts"><button class="ok" data-tog="${s.id}">Udført</button>${rbtn(s)}${chip(s)}</div></div></div>`;
+}
+function nextCard(s){
+ return `<div class="card next" style="${cv(s.d)}">
+  <div class="top"><div><div class="t"><span class="dot"></span>Kl. ${s.t}</div><h3>${s.x}</h3></div>
+   <div class="cnt" data-nx="${s.id}"></div></div>
+  <div class="bd"><p>${s.m}</p><div class="acts"><button class="ghost" data-tog="${s.id}">Allerede gjort</button>${rbtn(s)}${chip(s)}</div></div></div>`;
+}
+
+let key='';
+function compute(m){
+ const now=T.filter(s=>!isDone(s)&&s.a<=m&&m<s.b);
+ const late=T.filter(s=>!isDone(s)&&m>=s.b);
+ const nx=T.filter(s=>!isDone(s)&&s.a>m);
+ const nxT=nx.length?nx[0].a:null;
+ const next=nx.filter(s=>s.a===nxT);
+ const tm=T.filter(s=>isDone(s)&&!s.r&&s.b-s.a>=20&&s.a<=m&&m<s.b&&s.l!=='dig');
+ return {now,next,tm,late};
+}
+function render(force){
+ const m=nowM(),c=compute(m);
+ const k=[c.now,c.next,c.tm,c.late].map(a=>a.map(s=>s.id+(m>=s.b?'L':'')).join()).join('|')+st.done.join();
+ if(k!==key||force){
+  key=k;
+  $('lateL').innerHTML=c.late.length?`<h2>Ikke krydset af <small>${c.late.length} trin</small></h2><ol class="list lt">`+c.late.map(s=>`<li class="li late" style="${cv(s.d)}"><button class="ck" data-tog="${s.id}" aria-label="Afkryds: ${s.x}"><i></i></button><time>${s.t}</time><button class="tx" data-open="${s.id}"><span class="dot"></span>${s.x}</button></li>`).join('')+'</ol>':'';
+  $('nowL').innerHTML=c.now.length?c.now.map(s=>nowCard(s,m)).join(''):
+   `<div class="empty">${m>=EAT?'Alt er klaret. Velbekomme og god jul!':'Intet at gøre lige nu. Næste trin står herunder.'}</div>`;
+  $('nextL').innerHTML=c.next.length?c.next.map(nextCard).join(''):`<div class="empty">Ikke flere trin. Spisetid kl. 15:00.</div>`;
+  $('tmWrap').innerHTML=c.tm.length?'<h2>Kører nu</h2>'+c.tm.map(s=>`<div class="tm" style="${cv(s.d)}"><b>${s.lab||s.x}</b><span>${LN[s.l]} · færdig kl. ${s.e}</span><div class="c" data-tm="${s.id}"></div><div class="pb"><i data-tp="${s.id}"></i></div></div>`).join(''):'';
+  T.forEach(s=>{
+   const li=$('l'+s.id),g=$('g'+s.id),d=isDone(s),act=!d&&s.a<=m&&m<s.b,late=!d&&m>=s.b;
+   li.classList.toggle('done',d);li.classList.toggle('act',act);li.classList.toggle('late',late);
+   li.querySelector('.ck i').textContent=d?'✓':'';
+   g.classList.toggle('done',d);g.classList.toggle('act',act||late);
+  });
+  $('prog').textContent=`${st.done.length} af ${T.length} klaret`;
+ }
+ tick(m,c);
+}
+function tick(m,c){
+ const d=new Date();
+ $('clk').textContent=p2(d.getHours())+':'+p2(d.getMinutes());
+ if(m<EAT){$('eatl').textContent='Spisning om';$('eatc').textContent=dur(EAT-m)}else{$('eatl').textContent='Kl. 15:00';$('eatc').textContent='Velbekomme'}
+ const nl=$('nline');if(m>=A&&m<=B){nl.hidden=false;nl.style.left=pc(m)}else nl.hidden=true;
+ c.now.forEach(s=>{const el=document.querySelector(`[data-cnt="${s.id}"]`),pb=document.querySelector(`[data-pb="${s.id}"]`);if(!el)return;
+  if(m<s.b){el.innerHTML=`${dur(s.b-m)}<small>tilbage</small>`;pb.style.width=Math.min(100,(m-s.a)/(s.b-s.a)*100)+'%'}
+  else{el.innerHTML=`<span class="late-t">${dur(m-s.b)}</span><small>forsinket</small>`;pb.style.width='100%'}});
+ c.next.forEach(s=>{const el=document.querySelector(`[data-nx="${s.id}"]`);if(el)el.innerHTML=`${dur(s.a-m)}<small>til start</small>`});
+ c.tm.forEach(s=>{const el=document.querySelector(`[data-tm="${s.id}"]`),pb=document.querySelector(`[data-tp="${s.id}"]`);if(el){el.textContent=dur(s.b-m);pb.style.width=((m-s.a)/(s.b-s.a)*100)+'%'}});
+}
+
+/* sound + alerts */
+let ac=null,last=nowM();
+function beep(){if(!ac)return;try{const t=ac.currentTime;[0,.25,.5].forEach((o,i)=>{const g=ac.createGain(),os=ac.createOscillator();os.frequency.value=i===2?1046:784;g.gain.setValueAtTime(.0001,t+o);g.gain.exponentialRampToValueAtTime(.4,t+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t+o+.22);os.connect(g).connect(ac.destination);os.start(t+o);os.stop(t+o+.25)})}catch(e){}}
+function alerts(m){
+ const hit=T.filter(s=>(!isDone(s)&&s.a>last&&s.a<=m)||(isDone(s)&&!s.r&&s.b>last&&s.b<=m&&s.l!=='dig'));
+ if(hit.length){beep();document.querySelector('.hd').classList.remove('flash');void document.body.offsetWidth;document.querySelector('.hd').classList.add('flash')}
+ last=m;
+}
+$('snd').onclick=()=>{
+ if(ac){ac.close().catch(()=>{});ac=null;$('snd').textContent='Lyd fra';$('snd').setAttribute('aria-pressed','false');return}
+ try{ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume?.();beep();$('snd').textContent='Lyd til';$('snd').setAttribute('aria-pressed','true')}catch(e){$('snd').textContent='Lyd virker ikke her'}
+};
+let wl=null;
+$('wake').onclick=async()=>{
+ if(wl){try{await wl.release()}catch(e){}wl=null;$('wake').setAttribute('aria-pressed','false');$('wake').textContent='Skærm tændt';return}
+ try{wl=await navigator.wakeLock.request('screen');$('wake').setAttribute('aria-pressed','true');$('wake').textContent='Skærm holdes tændt';wl.addEventListener('release',()=>{wl=null;$('wake').setAttribute('aria-pressed','false');$('wake').textContent='Skærm tændt'})}
+ catch(e){toast('Virker ikke her. Slå Autolås fra: Indstillinger › Skærm og lysstyrke.',false)}
+};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render(true);if($('wake').getAttribute('aria-pressed')==='true'&&!wl)$('wake').click()}});
+
+/* toast + toggle */
+let lastTog=null,tt=0;
+function toast(msg,undo=true){$('toastT').textContent=msg;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)}
+function tog(id){
+ const s=T.find(x=>x.id===id),was=isDone(s);
+ st.done=was?st.done.filter(x=>x!==id):[...st.done,id];save();render(true);
+ lastTog=id;toast((was?'Fortrudt: ':'Udført: ')+s.x);
+}
+$('undo').onclick=()=>{if(lastTog){const id=lastTog;lastTog=null;const s=T.find(x=>x.id===id);st.done=isDone(s)?st.done.filter(x=>x!==id):[...st.done,id];save();render(true)}$('toast').hidden=true};
+
+/* recipe sheet */
+const frac=v=>{const w=Math.floor(v),r=v-w;const f=r>=.75?'¾':r>=.5?'½':r>=.25?'¼':'';return (w||!f?w:'')+f};
+function q(v,u){
+ if(u==='g'){if(v>=1000)return (Math.round(v/100)/10).toString().replace('.',',')+' kg';const s=v>=100?25:5;return Math.round(v/s)*s+' g'}
+ if(u==='dl'){const r=Math.round(v*2)/2;return r>=10?(r/10).toString().replace('.',',')+' l':frac(r)+' dl'}
+ if(u==='stk')return Math.max(1,Math.round(v))+'';
+ return frac(Math.max(.25,Math.round(v*4)/4))+' '+u;
+}
+let openD=null;
+function sheet(d){
+ openD=d;const r=D[d],n=st.n,ducks=n>8?2:1;
+ const steps=T.filter(s=>s.d===d);
+ $('sh').setAttribute('style',cv(d));
+ $('sh').innerHTML=`<div class="top"><h3>${r.n}</h3><button class="x" id="close" aria-label="Luk">×</button></div>
+ <div class="bd"><div><h4>Til <span class="gst"><button data-g="-1" aria-label="Færre">−</button><b>${n}</b><button data-g="1" aria-label="Flere">+</button></span> personer</h4>
+ <ul>${r.ing.map(([v,u,nm,f])=>`<li>${typeof f==='function'?f(n):v==null?nm:`<b>${q(v*(f==='and'?ducks:n/8),u)}</b> ${nm}`}</li>`).join('')}</ul></div>
+ <div><h4>Sådan gør du</h4><ol>${r.st.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <p class="note">${r.nt}</p></div>`;
+ $('sheet').hidden=false;$('close').focus();
+}
+const closeSheet=()=>{$('sheet').hidden=true;openD=null};
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='close')closeSheet();const g=e.target.closest('[data-g]');if(g){st.n=Math.min(20,Math.max(2,st.n+ +g.dataset.g));save();sheet(openD)}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-tog]');if(t){tog(t.dataset.tog);return}
+ const r=e.target.closest('[data-recipe]');if(r){sheet(r.dataset.recipe);return}
+ const o=e.target.closest('[data-open]');if(o){const s=T.find(x=>x.id===o.dataset.open);if(s.d!=='alle')sheet(s.d);else{const li=$('l'+s.id);li.scrollIntoView({block:'center'});}}
+});
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',T.map(s=>({Tid:s.t+'–'+s.e,Sted:LN[s.l],Trin:s.x,Detaljer:s.m,Udført:isDone(s)?'Ja':'Nej'}))));
+
+const start=d=>{if(d&&Array.isArray(d.done))st=Object.assign(st,d);gantt();list();render(true);
+ const a=document.querySelector('.li.act,.li.late:not(.done)');if(a)a.scrollIntoView({block:'center'});
+ setInterval(()=>{const m=nowM();alerts(m);render()},1000)};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+
+/* julepynt: sne og lyskæde i headeren */
+{
+const hd=document.querySelector('.hd'),cv=document.getElementById('snow'),g=document.getElementById('garl'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W=0,H=0,fl=[];
+function size(){const r=hd.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(W/16);fl=Array.from({length:n},(_,i)=>fl[i]||{x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,p:Math.random()*6.3,a:.25+Math.random()*.55});
+ const sp=90,k=Math.ceil(W/sp),cols=['#c9a36a','#f4ede4','#e07a72','#c9a36a'];let pd='M0 4',b='';
+ for(let i=0;i<k;i++){const x0=i*sp,x1=x0+sp;pd+=` Q${x0+sp/2} 22 ${x1} 4`;
+  [.25,.5,.75].forEach((t,j)=>{const x=x0+sp*t,y=(1-t)*(1-t)*4+2*(1-t)*t*22+t*t*4,c=cols[(i*3+j)%4];
+   b+=`<circle cx="${x.toFixed(1)}" cy="${(y+2).toFixed(1)}" r="2.6" fill="${c}" style="animation-delay:${(((i*3+j)*0.73)%3.2).toFixed(2)}s;filter:none"/>`})}
+ g.setAttribute('viewBox',`0 0 ${W} 26`);g.innerHTML=`<path d="${pd}"/>`+b;draw(0)}
+function draw(t){cx.clearRect(0,0,W,H);for(const f of fl){cx.globalAlpha=f.a;cx.fillStyle='#f4ede4';cx.beginPath();cx.arc(f.x+Math.sin(t/1600+f.p)*6,f.y,f.r,0,6.283);cx.fill()}}
+let last=0;
+function loop(t){const dt=Math.min(50,t-last||16)/16;last=t;for(const f of fl){f.y+=f.v*dt;if(f.y>H+3){f.y=-3;f.x=Math.random()*W}}draw(t);if(!document.hidden)requestAnimationFrame(loop)}
+const ro=new ResizeObserver(size);ro.observe(hd);size();
+if(!still){requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;requestAnimationFrame(loop)}})}
+}
+
+/* vinterskov nederst */
+{
+const gr=document.querySelector('.ground'),far=document.getElementById('gfar'),near=document.getElementById('gnear'),cv=document.getElementById('gsnow'),cx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const H=160;let W=0,fl=[],col='#999';
+const rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(7);
+const fir=(x,h)=>{const w=h*.42,b=H;let d='';[[0,1],[.3,.8],[.55,.58]].forEach(([o,k])=>{const top=b-h,y0=b-h*o*.9;d+=`M${x} ${top+(1-k)*h*.2} L${x+w*k} ${y0} L${x-w*k} ${y0}Z`});return d+`M${x-2} ${b} h4 v-${h*.12} h-4Z`};
+function build(){
+ W=gr.clientWidth;if(!W)return;cv.style.height=H+'px';
+ let f='';for(let x=10;x<W;x+=26+rnd()*30){const h=40+rnd()*40;f+=fir(x,h);f+=fir(x+W,h)}
+ far.setAttribute('viewBox',`0 0 ${W*2} ${H}`);far.innerHTML=`<path d="${f}" fill="var(--tf)"/>`;
+ let n='',star='';const xs=[];for(let x=30;x<W;x+=70+rnd()*110){const h=70+rnd()*60;xs.push([x,h]);n+=fir(x,h)}
+ const big=xs.reduce((a,b)=>b[1]>a[1]?b:a,[0,0]);
+ if(big[1])star=`<path class="star" d="M${big[0]} ${H-big[1]-9} l2.4 5.6 6 .5-4.6 3.9 1.4 5.9-5.2-3.2-5.2 3.2 1.4-5.9-4.6-3.9 6-.5Z"/>`;
+ const sn=`M0 ${H} L0 ${H-14} Q${W*.2} ${H-26} ${W*.45} ${H-12} T${W} ${H-16} L${W} ${H}Z`;
+ near.setAttribute('viewBox',`0 0 ${W} ${H}`);near.innerHTML=`<path d="${n}" fill="var(--tn)"/>${star}<path d="${sn}" fill="var(--sn)"/>`;
+ const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+ col=getComputedStyle(document.querySelector('.mn h2 small')||document.body).color;
+ fl=Array.from({length:Math.round(W/22)},(_,i)=>fl[i]||{x:Math.random()*W,y:Math.random()*H,r:.7+Math.random()*1.6,v:.12+Math.random()*.3,p:Math.random()*6.3,a:.2+Math.random()*.35});
+ draw(0);
+}
+function draw(t){cx.clearRect(0,0,W,H);cx.fillStyle=col;for(const f of fl){cx.globalAlpha=f.a;cx.beginPath();cx.arc(f.x+Math.sin(t/1800+f.p)*5,f.y,f.r,0,6.283);cx.fill()}}
+let last=0;
+function loop(t){const dt=Math.min(50,t-last||16)/16;last=t;for(const f of fl){f.y+=f.v*dt;if(f.y>H+2){f.y=-2;f.x=Math.random()*W}}draw(t);if(!document.hidden)requestAnimationFrame(loop)}
+const gro=new ResizeObserver(build);gro.observe(gr);build();
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',build);
+new MutationObserver(build).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(!still){requestAnimationFrame(loop);document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;requestAnimationFrame(loop)}})}
+}
+</script>
+</body>
+</html>
